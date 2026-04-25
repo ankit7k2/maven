@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd ">
+<build>
+<sourceDirectory>src/nonstandard/java</sourceDirectory>
+<directory>myTarget</directory>
+</build>
+<modelVersion>4.0.0</modelVersion>
+<artifactId>maven_examples</artifactId>
+<groupId>com.infiniteskills.maven</groupId>
+<version>1.0.0</version>
+
+<name>Learning_Maven_example</name>
+<description>
+This is a project used to demonstrate maveEn principle 
+</description>
+<url>http://course.maven.infiniteskills.com</url>
+
+
+<licenses>
+
+<license>
+<name>Apache License</name>
+<comments>We are pretty good about sharing</comments>
+</license>
+
+</licenses>
+<dependencies>
+
+<dependency>
+
+<groupId>org.apache.commons</groupId>
+<artifactId>commons-lang3</artifactId>
+<version>3.19.0</version>
+
+</dependency>
+
+
+</dependencies>
+<organization>
+<name>Infinite Skills</name>
+<url>http://www.infiniteskills.com</url>
+
+</organization>
+<developers>
+<developer>
+<name>Ambitious Garden</name>
+<email>raj00@gmail.com</email>
+
+</developer>
+
+</developers>
+
+
+<profiles>
+  <profile>
+    <id>production</id>
+    <activation>
+    <property>
+    <name>
+    env.package_env
+    </name>
+    <value>
+    PROD
+    </value>
+    </property>
+    
+    </activation>
+    <build>
+      <plugins>
+        <plugin>
+          <artifactId>maven-antrun-plugin</artifactId>
+          <version>3.1.0</version>
+          <executions>
+            <execution>
+              <phase>package</phase>
+              <goals>
+                <goal>run</goal>
+              </goals>
+              <configuration>
+                <target>
+                  <!-- Create folder if not exists -->
+                  <mkdir dir="C:\Users\ankit\OneDrive\Desktop\attendance\production"/>
+                  
+                  <!-- Copy JAR -->
+                  <copy file="${project.build.directory}/${project.build.finalName}.jar"
+                        todir="C:\Users\ankit\OneDrive\Desktop\attendance\production"/>
+                </target>
+              </configuration>
+            </execution>
+          </executions>
+        </plugin>
+      </plugins>
+    </build>
+  </profile>
+</profiles>
+
+</project>

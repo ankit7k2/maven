@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Project Coordinates -->
+    <groupId>com.infiniteskills.maven</groupId>
+    <artifactId>maven_examples</artifactId>
+    <version>1.0.0</version>
+
+    <!-- Project Information -->
+    <name>Learning_Maven_example</name>
+
+    <description>
+        This is a project used to demonstrate Maven principles
+    </description>
+
+    <url>http://course.maven.infiniteskills.com</url>
+
+    <!-- Build Configuration -->
+    <build>
+        <sourceDirectory>src/nonstandard/java</sourceDirectory>
+        <directory>myTarget</directory>
+
+        <pluginManagement>
+            <plugins>
+
+                <!-- Maven Compiler Plugin -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.13.0</version>
+
+                    <configuration>
+                        <verbose>true</verbose>
+                    </configuration>
+                </plugin>
+                
+                <plugin>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>2.4</version>
+				   <configuration>
+				   <firstName>pomTest</firstName>
+				   <forceCreation>true</forceCreation>
+				   <excludes>
+				   <exclude>**/ExcludeMe.class</exclude>
+				   </excludes>
+				   </configuration>             
+                </plugin>
+
+            </plugins>
+        </pluginManagement>
+    </build>
+
+    <!-- License Information -->
+    <licenses>
+        <license>
+            <name>Apache License</name>
+            <comments>We are pretty good about sharing</comments>
+        </license>
+    </licenses>
+
+    <!-- Dependencies -->
+    <dependencies>
+
+        <!-- Apache Commons Lang -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>3.19.0</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- JUnit -->
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.1</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <!-- Organization -->
+    <organization>
+        <name>Infinite Skills</name>
+        <url>http://www.infiniteskills.com</url>
+    </organization>
+
+    <!-- Developers -->
+    <developers>
+        <developer>
+            <name>Ambitious Garden</name>
+            <email>raj00@gmail.com</email>
+        </developer>
+    </developers>
+
+    <!-- Profiles -->
+    <profiles>
+
+        <!-- Production Profile -->
+        <profile>
+            <id>production</id>
+
+            <activation>
+                <property>
+                    <name>env.package_env</name>
+                    <value>PROD</value>
+                </property>
+            </activation>
+
+            <build>
+                <plugins>
+                    <plugin>
+                        <artifactId>maven-antrun-plugin</artifactId>
+                        <version>3.1.0</version>
+
+                        <executions>
+                            <execution>
+                                <phase>package</phase>
+
+                                <goals>
+                                    <goal>run</goal>
+                                </goals>
+
+                                <configuration>
+                                    <target>
+
+                                        <!-- Create folder if not exists -->
+                                        <mkdir dir="C:/Users/ankit/OneDrive/Desktop/attendance/production"/>
+
+                                        <!-- Copy generated JAR -->
+                                        <copy file="${project.build.directory}/${project.build.finalName}.jar"
+                                              todir="C:/Users/ankit/OneDrive/Desktop/attendance/production"/>
+
+                                    </target>
+                                </configuration>
+
+                            </execution>
+                        </executions>
+
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <!-- Spring Remote Repository Profile -->
+        <profile>
+            <id>spring_remote</id>
+
+            <repositories>
+                <repository>
+                    <id>spring_repository</id>
+                    <url>https://repo.spring.io/release</url>
+                </repository>
+            </repositories>
+
+        </profile>
+
+    </profiles>
+
+</project>
